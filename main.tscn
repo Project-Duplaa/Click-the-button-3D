@@ -100,7 +100,7 @@ spot_angle = 56.0
 [node name="ArenaColiseo" parent="." unique_id=887832292 instance=ExtResource("11_arena")]
 
 [node name="BotonMovil" parent="." unique_id=309489906 instance=ExtResource("12_boton")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 3.15)
 
 [node name="Obstaculos" type="Node3D" parent="." unique_id=86044974]
 
@@ -210,13 +210,13 @@ transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8, 0.8, -14.2)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=293091718 node_paths=PackedStringArray("objetivo")]
-transform = Transform3D(1, 0, 0, 0, 0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 12, 10)
+transform = Transform3D(1, 0, 0, 0, 0.766044, 0.642788, 0, -0.642788, 0.766044, 2.1, 9.6, 11.6)
 script = ExtResource("3_cam")
 objetivo = NodePath("../Personaje")
 distancia = Vector3(0, 9.6, 7.5)
 
 [node name="Personaje" type="CharacterBody3D" parent="." unique_id=1710694867 node_paths=PackedStringArray("camara") groups=["jugador"]]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 3)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.1, 0, 4.1)
 script = ExtResource("1_pj")
 camara = NodePath("../Camera3D")
 

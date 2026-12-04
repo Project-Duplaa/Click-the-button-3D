@@ -32,6 +32,7 @@ signal chasis_cambiado(id_chasis: String)
 signal cadenas_actualizadas(cadenas_restantes: int, cadenas_totales: int)
 
 # Parámetros de Movimiento y Vuelo
+@export var posicion_inicial_xz: Vector2 = Vector2(0.0, 3.15)
 @export var rapidez_base: float = 2.6
 @export var rapidez_maxima: float = 9.5
 @export var radio_onda_choque: float = 6.5
@@ -95,7 +96,7 @@ var clics_run_boton: int:
 
 # Ruta táctica de anclaje por foso, bastiones y pasarela del anfiteatro
 var ruta: Array[Vector3] = [
-	Vector3(0.0, 1.25, 0.0),      # 0: Nexo Central (Inicio)
+	Vector3(0.0, 1.25, 3.15),     # 0: Frente al Nexo Central (Inicio)
 	Vector3(14.5, 1.25, 7.5),     # 1: Foso SE
 	Vector3(24.5, 2.05, 0.0),     # 2: Pasarela Este (Reactor)
 	Vector3(15.0, 1.25, -9.0),    # 3: Foso NE
@@ -158,7 +159,9 @@ func _ready():
 	if jugador == null:
 		jugador = get_tree().get_first_node_in_group("player")
 
-	global_position = Vector3(0.0, _altura_base, 0.0)
+	if absf(position.x) > 0.01 or absf(position.z) > 0.01:
+		posicion_inicial_xz = Vector2(position.x, position.z)
+	global_position = Vector3(posicion_inicial_xz.x, _altura_base, posicion_inicial_xz.y)
 	indice_ruta = 0
 	rapidez_movimiento = 0.0
 	total_clicks = 0
@@ -516,8 +519,8 @@ func _crear_anillo_ritmo_visual():
 func _generar_ruta_aleatoria_run() -> void:
 	var rng: RandomNumberGenerator = ArenaColiseo._obtener_rng_run(self)
 	ruta.clear()
-	ruta.append(Vector3(0.0, _altura_base, 0.0))
-	var exclusiones: Array[Vector2] = [Vector2(0.0, 0.0)]
+	ruta.append(Vector3(posicion_inicial_xz.x, _altura_base, posicion_inicial_xz.y))
+	var exclusiones: Array[Vector2] = [Vector2(0.0, 0.0), posicion_inicial_xz]
 	var ang_offset: float = rng.randf() * TAU
 	for i in range(8):
 		var en_pasarela: bool = (i % 3 == 2)
@@ -562,7 +565,7 @@ func _calcular_posiciones_palancas_aleatorias() -> Array[Vector3]:
 	if jugador != null and is_instance_valid(jugador):
 		exclusiones.append(Vector2(jugador.global_position.x, jugador.global_position.z))
 	else:
-		exclusiones.append(Vector2(0.0, 5.25))
+		exclusiones.append(Vector2(2.1, 4.1))
 
 	var ang_base: float = rng.randf() * TAU
 	var primer_elevado: int = int(rng.randi() % 2)
@@ -708,8 +711,8 @@ func _physics_process(delta: float):
 
 	if estado_actual != EstadoBoton.ENCADENADO:
 		if total_clicks == 0:
-			global_position.x = 0.0
-			global_position.z = 0.0
+			global_position.x = posicion_inicial_xz.x
+			global_position.z = posicion_inicial_xz.y
 		elif ruta.size() > 0:
 			_angulo_orbita += delta * (0.65 + minf(total_clicks * 0.015, 0.85))
 			var destino_waypoint = ruta[indice_ruta]

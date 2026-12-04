@@ -125,7 +125,7 @@ var vidas_base: int = 1
 var bonus_vidas_arbol: int = 0
 @export var reapariciones: int = 0 # 0 reapariciones = 1 vida base al inicio (modo roguelike hardcore incremental)
 @export var invulnerable_tiempo: float = 2.0
-@export var punto_reaparicion: Vector3 = Vector3(0.0, 0.0, 3.0)
+@export var punto_reaparicion: Vector3 = Vector3(2.1, 0.0, 4.1)
 var _reloj_invulnerable: float = 0.0
 var _muerto_definitivo: bool = false
 var _cooldown_ultimo_aliento: float = 0.0
